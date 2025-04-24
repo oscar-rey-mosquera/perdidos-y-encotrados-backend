@@ -1,0 +1,7 @@
+{
+  "name": "perdidos-y-encontrados",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
