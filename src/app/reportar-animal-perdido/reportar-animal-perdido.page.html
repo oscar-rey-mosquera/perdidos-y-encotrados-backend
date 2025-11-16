@@ -1,0 +1,273 @@
+<app-header-service title="Reportar tú animal perdido">
+</app-header-service>
+
+<ion-content [fullscreen]="true">
+
+
+<div class="container">
+  <h5 class="message">
+    Hola Ana, Lamentamos que tu animal de compañía se haya perdido. Para ayudarte a encontrarlo lo antes posible, por favor proporciona toda la información necesaria. Cuantos más detalles compartas, mayores serán las posibilidades de localizarlo.
+  </h5>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div>
+      <input class="input-file" formControlName="pictures" type="file" accept=".jpg,.jpeg,.png" hidden multiple max="2"  #fileInput  (change)="onFilesSelected($event)"  />
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <swiper-container *ngIf="report.pictureFiles && report.pictureFiles.length > 0">
+              <swiper-slide *ngFor="let image of report.pictureFiles">
+                <ion-avatar>
+                  <img alt="Silhouette of a person's head" [src]="image.url!"/>
+                </ion-avatar>
+              </swiper-slide>
+            </swiper-container>
+
+            <ion-avatar *ngIf="!report.pictureFiles || report.pictureFiles.length === 0">
+              <img alt="Silhouette of a person's head" src="https://ionicframework.com/docs/img/demos/avatar.svg"/>
+            </ion-avatar>
+          </ion-col >
+          <ion-col class="text-file" size="6" (touchstart)="fileInput.click()">
+            <div class="uploader">
+              Selecciona maximo 2 fotos, te sugerios que sean de cuerpo entero y la más reciente que tengas esto permitirá identificarlo con mayor facilidad.
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+   <div>
+     <ion-input
+       type="text"
+       fill="solid"
+       label="Nombre del animal"
+       labelPlacement="floating"
+       [errorText]="getValidationError(form, 'name')"
+       class="input-text"
+       mode="ios"
+       formControlName="name"
+     ></ion-input>
+   </div>
+    <div>
+      <app-select-remote
+        placeholder="¿Tu animal se encontraba identificado?"
+        searchPlaceholder="Tipo de identificación"
+        [selectedItems]="report.typeIdentifications ?? []"
+        (selectionChange)="selectTypeIdentifications($event)"
+        [service]="identificationService"
+        methodService="getIdentifications"
+        labelTextMethod="labelText"
+        [max]="100"
+        [errorText]="getValidationError(form, 'type_identifications')"
+      >
+      </app-select-remote>
+    </div>
+    <div>
+      <app-select-remote
+        placeholder="Especie"
+        searchPlaceholder="Especie"
+        [selectedItems]="report.specie ? [report.specie] : []"
+        [service]="specieService"
+        (selectionChange)="selectSpecie($event)"
+        methodService="getSpecies"
+        labelTextMethod="labelText"
+        [errorText]="getValidationError(form, 'specie_id')"
+      >
+      </app-select-remote>
+    </div>
+    <div>
+      <app-select-remote
+        placeholder="Etapa de vida"
+        searchPlaceholder="Etapa de vida"
+        [selectedItems]="report.lifeStage ? [report.lifeStage] : []"
+        [service]="lifeStageService"
+        (selectionChange)="selectLifeStage($event)"
+        methodService="getLifeStages"
+        labelTextMethod="labelText"
+        [errorText]="getValidationError(form, 'life_stage_id')"
+      >
+      </app-select-remote>
+  </div>
+    <div>
+      <app-select-remote
+        placeholder="Raza"
+        searchPlaceholder="Raza"
+        [selectedItems]="report.breed ? [report.breed] : []"
+        [service]="breedService"
+        (selectionChange)="selectBreed($event)"
+        methodService="getBreeds"
+        labelTextMethod="labelText"
+        [filter]="filterBreeds"
+        [errorText]="getValidationError(form, 'breed_id')"
+      >
+      </app-select-remote>
+    </div>
+    <div>
+      <app-select-remote
+        placeholder="Sexo"
+        searchPlaceholder="Sexo"
+        [selectedItems]="report.gender ? [report.gender] : []"
+        [service]="genderAnimalService"
+        (selectionChange)="selectGender($event)"
+        methodService="getGenders"
+        labelTextMethod="labelText"
+        [errorText]="getValidationError(form, 'gender_id')"
+      >
+      </app-select-remote>
+    </div>
+    <div>
+      <app-select-remote
+        placeholder="Color"
+        searchPlaceholder="Color"
+        [selectedItems]="report.color ? [report.color] : []"
+        [service]="animalColorService"
+        (selectionChange)="selectColor($event)"
+        methodService="getColors"
+        labelTextMethod="labelText"
+        [errorText]="getValidationError(form, 'color_id')"
+      >
+      </app-select-remote>
+    </div>
+    <div>
+      <span>Localización de perdida</span>
+    </div>
+    <div>
+      <ion-button mode="md" id="address" size="default">
+        {{
+          report.address?.typeTrack ? report.address?.fullAddress : '¿Quiere digitar la dirección?'
+        }}
+      </ion-button>
+      <p class="text-center">o</p>
+      <ion-button mode="md" id="btn-map" size="default">
+        {{
+          report.address?.geoPoint?.addressName ? report.address?.geoPoint?.addressName : 'Usar mapa de ubicación'
+        }}
+      </ion-button>
+    </div>
+    <div>
+      <ion-input
+        type="date"
+        fill="solid"
+        label="Fecha de pérdida del animal"
+        labelPlacement="floating"
+        errorText="Invalid email"
+        class="input-text"
+        mode="ios"
+        id="date"
+        formControlName="date_lost"
+        [errorText]="getValidationError(form, 'date_lost')"
+      ></ion-input>
+    </div>
+    <div>
+      <span>Déjanos tus datos de contacto</span>
+    </div>
+    <div>
+      <ion-input
+        type="email"
+        fill="solid"
+        label="Correo"
+        labelPlacement="floating"
+        errorText="Invalid email"
+        class="input-text"
+        mode="ios"
+        id="email"
+        formControlName="email"
+        [errorText]="getValidationError(form, 'email')"
+      ></ion-input>
+    </div>
+    <div>
+      <ion-input
+        type="phone"
+        fill="solid"
+        label="Telefonó"
+        labelPlacement="floating"
+        errorText="Invalid email"
+        class="input-text"
+        mode="ios"
+        id="phone"
+        formControlName="phone"
+        [errorText]="getValidationError(form, 'phone')"
+      ></ion-input>
+    </div>
+    <div>
+      <app-select-remote
+        placeholder="¿En qué situación ocurrió la pérdida del animal?"
+        searchPlaceholder="Caso de perdida"
+        [selectedItems]="report.lostCase ? [report.lostCase] : []"
+        [service]="lostCaseService"
+        (selectionChange)="selectLostCase($event)"
+        methodService="getLostCases"
+        labelTextMethod="labelText"
+        [errorText]="getValidationError(form, 'lost_case_id')"
+      >
+      </app-select-remote>
+    </div>
+    <div>
+      <ion-textarea
+        label="Información adicional que consideres importante"
+        labelPlacement="floating"
+        fill="solid"
+        placeholder="Escribir..."
+        class="input-text"
+        mode="ios"
+        helper-text="Accesorios, motivo de la pérdida, señales particulares(Lunares, perdida de una extremidad, etc), temperamento, prendas de vestir, etc."
+        formControlName="more_information"
+        [errorText]="getValidationError(form, 'more_information')"
+      >
+      </ion-textarea>
+    </div>
+    <ion-modal trigger="date" class="date">
+      <ng-template>
+        <div class="date-container">
+          <ion-datetime presentation="date" [preferWheel]="true"  formControlName="date_lost" (ionChange)="onDateChange($event)" ></ion-datetime>
+        </div>
+      </ng-template>
+    </ion-modal>
+    <button type="submit" hidden #btnForm></button>
+  </form>
+</div>
+
+  <ion-modal trigger="address" #modal>
+    <ng-template>
+    <app-address
+      class="ion-page"
+      (closing)="closeModalAddress()"
+      (selectedAddress)="selectAddress($event)"
+      [currentAddress]="report.address"
+    >
+    </app-address>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal trigger="preview"  #previewModal>
+    <ng-template>
+      <app-preview
+        class="ion-page"
+        (closing)="previewModal.dismiss()"
+        [report]="report"
+      >
+      </app-preview>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal trigger="btn-map" #modalMap  [initialBreakpoint]="0.7" [breakpoints]="[0, 0.7, 0.75]">
+    <ng-template>
+     <app-map
+       class="ion-page"
+       (location)="selectedLocation($event)"
+       [currentLocation]="report.address?.geoPoint"
+       (closing)="closeModalMap()"
+     >
+
+     </app-map>
+    </ng-template>
+  </ion-modal>
+
+
+
+</ion-content>
+
+
+<ion-footer>
+  <ion-toolbar mode="md">
+      <ion-button mode="md" id="preview" size="default" [disabled]="form.invalid" (click)="btnForm?.click()">Reportar</ion-button>
+  </ion-toolbar>
+</ion-footer>

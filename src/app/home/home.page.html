@@ -1,0 +1,14 @@
+<app-header></app-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="content">
+    <a *ngFor="let service of services" [routerLink]="[service.link]">
+    <ion-card  mode="ios">
+      <ion-card-header class="service-container">
+        <ion-card-title class="service-text">{{service.title}}</ion-card-title>
+      </ion-card-header>
+    </ion-card>
+    </a>
+  </div>
+</ion-content>

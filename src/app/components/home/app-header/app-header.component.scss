@@ -1,0 +1,30 @@
+ion-header {
+  --height: 200px; /* Ajusta la altura del encabezado */
+  background-image: url('/assets/bg-dog.jpg');
+  background-size: cover; /* Asegura que la imagen cubra todo el espacio */
+  background-repeat: no-repeat;
+
+}
+
+ion-toolbar {
+  --min-height: 200px; /* Ajusta la altura mínima del toolbar */
+  --background: rgba(21, 45, 0, 0.8);
+
+  .logo {
+    padding-top: 12px;
+  }
+
+  .logo img {
+    width: 60%;
+    display: block;
+    margin: auto;
+    max-width: 300px;
+  }
+
+  .big-greeting-container {
+    padding: 5rem 2rem;
+    color: white;
+  }
+}
+
+

@@ -1,0 +1,152 @@
+<ion-header mode="ios">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="emitClosing()">Cerrar</ion-button>
+    </ion-buttons>
+    <ion-title>
+      Digitar ubicación
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div>
+      <app-select-remote
+        searchPlaceholder="Localidades"
+        placeholder="Localidad"
+        [service]="locationService"
+        methodService="getLocations"
+        (selectionChange)="selectedLocation($event)"
+        [selectedItems]="address.location ? [address.location] : []"
+      >
+      </app-select-remote>
+    </div>
+    <div>
+      <app-select-remote
+        searchPlaceholder="Barrios"
+        placeholder="Barrio"
+        [service]="neighborhoodService"
+        methodService="getNeighborhoods"
+        labelTextMethod="labelText"
+        [filter]="neighborhoodFilter"
+        (selectionChange)="selectedNeighborhood($event)"
+        [selectedItems]="address.neighborhood ? [address.neighborhood] : []"
+        [errorText]="getValidationError(form, 'neighborhood_id')"
+      >
+      </app-select-remote>
+    </div>
+    <div>
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <app-select-remote
+              searchPlaceholder="Tipo de vía"
+              placeholder="Tipo de vía"
+              [service]="typeTrackService"
+              methodService="getTypeTracks"
+              labelTextMethod="labelText"
+              (selectionChange)="selectedTypeTrack($event)"
+              [selectedItems]="address.typeTrack ? [address.typeTrack] : []"
+              [errorText]="getValidationError(form, 'type_track_id')"
+            >
+            </app-select-remote>
+          </ion-col>
+          <ion-col>
+            <ion-input
+              type="text"
+              fill="solid"
+              label="Número de vía principal (Ej:84)"
+              labelPlacement="floating"
+              [errorText]="getValidationError(form, 'main_road_number')"
+              class="input-text"
+              mode="ios"
+              id="number_main"
+              formControlName="main_road_number"
+              (ionChange)="address.mainRoadNumber = $event.detail.value ?? null"
+            ></ion-input>
+          </ion-col>
+          <ion-col>
+            <app-select-remote
+              searchPlaceholder="Horientación"
+              placeholder="Horientación"
+              [service]="cardinalDirectionService"
+              methodService="getCardinalDirections"
+              labelTextMethod="labelText"
+              (selectionChange)="selectedCardinalDirection($event)"
+              [selectedItems]="address.mainCardinalDirection ? [address.mainCardinalDirection] : []"
+              [errorText]="getValidationError(form, 'main_cardinal_direction_id')"
+            >
+            </app-select-remote>
+          </ion-col>
+          <ion-col>
+            <ion-input
+              type="text"
+              fill="solid"
+              label="Número de vía secundaria (Ej:8A)"
+              labelPlacement="floating"
+              [errorText]="getValidationError(form, 'secondary_road_number')"
+              class="input-text"
+              mode="ios"
+              id="number_secondary"
+              formControlName="secondary_road_number"
+              (ionChange)="address.secondaryRoadNumber = $event.detail.value ?? null"
+            ></ion-input>
+          </ion-col>
+          <ion-col>
+            <ion-input
+              type="text"
+              fill="solid"
+              label="Número de predio (Ej:45)"
+              labelPlacement="floating"
+              [errorText]="getValidationError(form, 'property_number')"
+              class="input-text"
+              mode="ios"
+              id="number_property"
+              formControlName="property_number"
+              (ionChange)="address.propertyNumber = $event.detail.value ? parseInt($event.detail.value) : null"
+            ></ion-input>
+          </ion-col>
+          <ion-col>
+          <ion-textarea
+            label="Referencia adicional"
+            labelPlacement="floating"
+            fill="solid"
+            placeholder="Escribir..."
+            class="input-text"
+            mode="ios"
+            helper-text="Frente del colegio San juan, etc."
+            id="more_detail"
+            formControlName="more_detail"
+            maxlength="255"
+            [errorText]="getValidationError(form, 'more_detail')"
+          >
+          </ion-textarea>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+    <div>
+        <ion-card mode="ios" >
+          <ion-card-content>
+            <ion-grid>
+              <ion-row>
+                <ion-col size="auto">
+                  <ion-icon name="checkmark-circle" class="icon-check" *ngIf="address.isValidAddress()"></ion-icon>
+                  <ion-icon name="close-circle" class="icon-error" *ngIf="!address.isValidAddress()"></ion-icon>
+                </ion-col>
+                <ion-col>
+                  {{address.fullAddress}}
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+    </div>
+    <button #btnForm type="submit" [hidden]="true"></button>
+  </form>
+</ion-content>
+<ion-footer>
+  <ion-toolbar mode="md">
+    <ion-button mode="md" size="default" (click)="btnForm?.click()" [disabled]="!form.valid">Listo</ion-button>
+  </ion-toolbar>
+</ion-footer>

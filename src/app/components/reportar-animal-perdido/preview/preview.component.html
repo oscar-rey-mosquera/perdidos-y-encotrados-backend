@@ -1,0 +1,72 @@
+<ion-header mode="ios">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="emitClosing()">Atras</ion-button>
+    </ion-buttons>
+    <ion-title>
+      Estás reportando tu animal perdido
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+      <h5 class="h5">¿Esta correcta esta información?.</h5>
+       <ion-list>
+         <ion-item>
+           <swiper-container>
+             <swiper-slide *ngFor="let image of report.pictureFiles">
+               <ion-avatar>
+                 <img alt="Silhouette of a person's head" [src]="image.url!"/>
+               </ion-avatar>
+             </swiper-slide>
+           </swiper-container>
+         </ion-item>
+         <ion-item>
+          <b>Nombre del animal:</b> {{report.name}}
+         </ion-item>
+         <ion-item>
+           <b>Raza: </b> {{report.breed?.name}}
+         </ion-item>
+         <ion-item>
+           <b>Especie:</b> {{report.specie?.name}}
+         </ion-item>
+         <ion-item>
+           <b>Etapa de vida:</b> {{report.lifeStage?.name}}
+         </ion-item>
+         <ion-item>
+           <b>Sexo:</b> {{report.gender?.name}}
+         </ion-item>
+         <ion-item>
+           <b>Color:</b> {{report.color?.name}}
+         </ion-item>
+         <ion-item>
+           <b>Dirección de perdida:</b> {{report.address?.fullAddressAndLocation}}
+         </ion-item>
+         <ion-item>
+           <b>Fecha de perdida:</b> {{report.dateLost | date:'dd/MM/yyyy' }}
+         </ion-item>
+         <ion-item>
+           <b>Correo:</b> {{report.email}}
+         </ion-item>
+         <ion-item>
+           <b>Telefono:</b> {{report.phone}}
+         </ion-item>
+         <ion-item>
+           <b>¿En qué situación ocurrió la pérdida del animal?:</b>  {{report.lostCase?.name}}
+         </ion-item>
+         <ion-item>
+           <b>Información adicional:</b> {{report.moreInformation}}
+         </ion-item>
+       </ion-list>
+  <ion-alert
+    trigger="comfirm"
+    subHeader="Al confirmar, acepto que otras personas puedan ver mis datos de contacto (correo electrónico y número de teléfono) con el propósito de ayudar en la búsqueda del animal perdido."
+    [buttons]="alertButtons"
+    (didDismiss)="setResult($event)"
+  ></ion-alert>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar mode="md">
+    <ion-button mode="md" id="comfirm" size="default">Confirmar reporte</ion-button>
+  </ion-toolbar>
+</ion-footer>

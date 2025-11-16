@@ -1,0 +1,27 @@
+<div [id]="id" [ngClass]="{'selected' : hasItems(), 'unselected' : !hasItems(), 'error' : errorText}">
+  <span *ngIf="!hasItems()">
+    {{placeholder}}
+  </span>
+  <div class="chip-container" *ngIf="hasItems()">
+        <ion-chip *ngFor="let option of workingSelectedValues">
+          {{option[labelTextMethod]}}
+        </ion-chip>
+  </div>
+</div>
+<span class="message-error" *ngIf="errorText">{{errorText}}</span>
+
+<ion-modal [trigger]="id" #modal [initialBreakpoint]="0.7" [breakpoints]="[0, 0.7, 0.75]">
+  <ng-template>
+    <app-select
+      class="ion-page"
+      [title]="searchPlaceholder"
+      [service]="service"
+      [methodService]="methodService"
+      (selectionChange)="emitSelectionChange($event)"
+      [selectedItems]="selectedItems"
+      [labelTextMethod]="labelTextMethod"
+      [filter]="filter"
+      [max]="max"
+    ></app-select>
+  </ng-template>
+</ion-modal>

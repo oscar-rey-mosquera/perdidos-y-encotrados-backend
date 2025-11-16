@@ -1,0 +1,64 @@
+<app-header-service title="Animales perdidos">
+  <div class="action-header">
+    <ion-searchbar
+            mode="ios"
+            class="search-header"
+            placeholder="Buscar"
+            [debounce]="1000"
+            (ionInput)="search($event)"
+            [disabled]="isLoading"
+    >
+    </ion-searchbar>
+    <div class="button-action">
+      <ion-button fill="fill" mode="ios" size="small" routerLink="/reportar-animal-perdido">
+        <ion-ripple-effect></ion-ripple-effect>
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Reportar animal perdido
+      </ion-button>
+    </div>
+  </div>
+</app-header-service>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)" [disabled]="isLoading">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ng-container *ngIf="!isLoading && !paginateResponseReports?.itemIsEmpty"  >
+    <ion-card mode="ios" *ngFor="let item of paginateResponseReports?.items" >
+      <ion-card-content>
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <ion-icon  name="paw" size="large" color="medium" *ngIf="!item.pictures"></ion-icon>
+          </ion-thumbnail>
+          <ion-label>
+            <h2>
+             {{item.name}}
+            </h2>
+            <h3>
+              {{item.breed?.name}}
+
+            </h3>
+            <p>
+              {{item.specie?.name}} ({{item.color?.name}})
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+
+  <app-no-data
+    *ngIf="!isLoading && paginateResponseReports?.itemIsEmpty"
+    icon="paw"
+    message="No se encontraron animales perdidos">
+  </app-no-data>
+
+
+  <app-report-skeleton-loader *ngIf="isLoading" [repeat]="10"></app-report-skeleton-loader>
+
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)" [disabled]="isLoading">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

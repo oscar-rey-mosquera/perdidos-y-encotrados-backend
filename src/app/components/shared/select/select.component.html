@@ -1,0 +1,26 @@
+<ion-content color="light" class="ion-padding">
+  <ion-searchbar [placeholder]="title" (ionInput)="searchbarInput($event)" [debounce]="1000" mode="ios"></ion-searchbar>
+  <ion-list  [inset]="true" *ngIf="isLoading">
+    <ion-item lines="none" class="ion-text-center">
+      <div class="spinner-wrapper">
+        <ion-spinner></ion-spinner>
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <ion-list [inset]="true" *ngIf="filteredItems.itemIsEmpty && !isLoading">
+    <ion-item>
+      <ion-label class="ion-text-center" >
+        No hay elementos
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list id="modal-list" [inset]="true" *ngIf="!isLoading && !filteredItems.itemIsEmpty">
+    <ion-item *ngFor="let item of filteredItems.items">
+      <ion-checkbox [value]="item"  [checked]="isChecked(item)" [disabled]="lockCheckbox(item)" (ionChange)="checkboxChange($event)"
+      >{{item[labelTextMethod]}}</ion-checkbox
+      >
+    </ion-item>
+  </ion-list>
+</ion-content>

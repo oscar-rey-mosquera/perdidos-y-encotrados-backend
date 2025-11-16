@@ -1,0 +1,53 @@
+
+
+ion-toolbar {
+
+  .logo {
+     background: #8CBE23;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .logo img {
+    width: 60%;
+    display: block;
+    margin: auto;
+    max-width: 300px;
+  }
+
+}
+
+.title-header {
+  padding: 16px;
+  display: flex;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+  ion-button  {
+   --background: #8CBE23;
+    width: 40px;
+    height: 40px;
+  }
+
+  div {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    h4 {
+      font-weight: bold;
+      font-size: 15px;
+    }
+  }
+}
+
+ion-toolbar {
+  --background: white;
+}
+
+
+
+
+
+
+
+

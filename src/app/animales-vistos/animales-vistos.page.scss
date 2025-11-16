@@ -1,0 +1,20 @@
+::ng-deep ion-searchbar .searchbar-input-container .searchbar-input {
+  padding-top: 15px;
+  padding-bottom: 15px;
+
+}
+
+.action-header {
+  padding-top: 10px;
+}
+
+.button-action {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+ion-content {
+  --background: #f1f5f9;
+}
